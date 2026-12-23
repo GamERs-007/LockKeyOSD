@@ -2,7 +2,7 @@
 
 **A compact, event-driven lock-key indicator for Windows.**
 
-[English](#english) · [简体中文](#简体中文)
+[English](#english) · [简体中文](#简体中文) · [Latest Release / 最新版本](https://github.com/GamERs-007/LockKeyOSD/releases/latest)
 
 ## English
 
@@ -25,12 +25,16 @@ LockKeyOSD displays a small, non-activating on-screen notification when **Num Lo
 
 ### Install / update
 
+**Recommended:** download the Windows x64 ZIP from the [latest release](https://github.com/GamERs-007/LockKeyOSD/releases/latest), extract it, and run `Install.cmd`. Exit any old instance before updating. The included executable is compiled by GitHub Actions and is not code-signed.
+
+To build from source:
+
 1. Download this repository as a ZIP using **Code → Download ZIP**, then extract it.
 2. If an older version is running, right-click its tray icon and choose **Exit**.
 3. Double-click `Build-and-Run.cmd`. The script compiles the source locally to `%LOCALAPPDATA%\NumLockOSD\NumLockOSD.exe` and opens the settings window.
 4. Choose which notifications you want. Enable **Start with Windows** if desired.
 
-The executable is built on your own PC; no precompiled or signed installer is distributed here.
+The source-build script compiles the executable on your own PC. You can also use the precompiled ZIP provided on the Releases page.
 
 ### Use
 
@@ -72,12 +76,16 @@ LockKeyOSD 是一个轻量级 Windows 锁定键提示工具，适用于缺少独
 
 ### 安装 / 更新
 
+**推荐：** 从[最新 Release](https://github.com/GamERs-007/LockKeyOSD/releases/latest) 下载 Windows x64 ZIP，完整解压后双击 `Install.cmd`。更新前请先退出旧版。预编译程序由 GitHub Actions 生成，未进行代码签名。
+
+如需自行编译源码：
+
 1. 在仓库页面点击 **Code → Download ZIP**，完整解压。
 2. 如果旧版正在运行，请从其托盘菜单选择 **Exit**。
 3. 双击 `Build-and-Run.cmd`。脚本会使用 Windows 自带编译器生成 `%LOCALAPPDATA%\NumLockOSD\NumLockOSD.exe`，并打开设置界面。
 4. 选择需要的按键提示，如有需要勾选 **Start with Windows**。
 
-程序在用户本机编译，本仓库不提供预编译的签名安装程序。
+源码安装脚本会在本机编译；也可以使用 Releases 页面提供的预编译 ZIP。
 
 ### 使用
 
