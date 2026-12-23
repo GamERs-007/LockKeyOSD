@@ -1,0 +1,8 @@
+# Local build products and preferences
+*.exe
+*.pdb
+*.dll
+settings.ini
+bin/
+obj/
+.vs/
