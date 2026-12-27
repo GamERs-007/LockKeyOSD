@@ -1,0 +1,39 @@
+name: Publish LockKeyOSD v3.0.3
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-v3.0.3.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: lockkeyosd-release-v3-0-3
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify and publish the tested Windows installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_COMMIT: b303e58d8928a8ee19bab9058bc87f208029d776
+          PACKAGE_BLOB: 5d157468322e47115975d7ce0764fe4bfcd5d880
+          PACKAGE_SHA256: 9c130381aea5821b5d11801ab36b4a0cacf5741bafff7118f05239196e66088b
+        run: |
+          set -euo pipefail
+          if gh release view v3.0.3 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Release v3.0.3 already exists.'
+            exit 0
+          fi
+          archive=LockKeyOSD-v3.0.3-win-x64.zip
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/$PACKAGE_BLOB" --jq .content | base64 --decode > "$archive"
+          printf '%s  %s\n' "$PACKAGE_SHA256" "$archive" | sha256sum --check --strict
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/RELEASE_NOTES-v3.0.3.md?ref=$SOURCE_COMMIT" > release-notes.md
+          test -s release-notes.md
+          gh release create v3.0.3 "$archive" --repo "$GITHUB_REPOSITORY" --target "$SOURCE_COMMIT" --title 'LockKeyOSD v3.0.3' --notes-file release-notes.md --latest
