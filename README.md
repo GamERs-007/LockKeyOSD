@@ -2,8 +2,6 @@
 
 [简体中文](#简体中文) · [English](#english) · [最新版本 / Latest release](https://github.com/GamERs-007/LockKeyOSD/releases/latest)
 
-![LockKeyOSD 的 Num Lock On 和 Num Lock Off 提示 / Num Lock On and Off indicators](docs/images/num-lock-osd.png)
-
 ## 简体中文
 
 **给 G-Helper 用户补上 Num Lock 屏幕提示的 Windows 托盘工具。**
@@ -18,6 +16,22 @@
 - **可调的屏幕提示。** 支持三档大小、五档显示时长，以及左下方、下方居中和右下方三个位置。双击托盘图标打开设置，点 **Preview** 就能预览当前样式和按键状态。
 - **托盘常驻。** 关闭设置窗口后，程序继续在托盘运行。Windows Raw Input 在按键松开后触发一次状态读取，空闲时无需轮询。程序不会记录输入的文字。
 - **与 G-Helper 提示协调。** 当两个程序先后发出提示时，较新的提示优先。Fn Lock 继续使用 G-Helper 自己的提示。
+
+### 界面预览 / Screenshots
+
+**Num Lock / 数字锁定**
+
+![Num Lock On 和 Num Lock Off 的屏幕提示](docs/images/num-lock-osd.png)
+
+**Caps Lock / 大小写锁定**
+
+![Caps Lock On 和 Caps Lock Off 的屏幕提示](docs/images/caps-lock-osd.png)
+
+**Scroll Lock / 滚动锁定**
+
+![Scroll Lock On 和 Scroll Lock Off 的屏幕提示](docs/images/scroll-lock-osd.png)
+
+**设置界面 / Settings**
 
 <img src="docs/images/settings.png" width="360" alt="LockKeyOSD 设置界面预览 / Settings preview">
 
@@ -57,7 +71,7 @@ The indicator matches the visual style of G-Helper's on-screen notifications wit
 ### Features
 
 - **Separate controls for each lock key.** Enable just Num Lock, or also show Caps Lock and Scroll Lock.
-- **Configurable on-screen display.** Choose from three sizes, five durations, and bottom-left, bottom-center, or bottom-right placement. Open Settings from the tray and use **Preview** to check the appearance and the current state of a key. [Settings preview](docs/images/settings.png)
+- **Configurable on-screen display.** Choose from three sizes, five durations, and bottom-left, bottom-center, or bottom-right placement. Open Settings from the tray and use **Preview** to check the appearance and the current state of a key. [Screenshots](#界面预览--screenshots)
 - **Runs in the system tray.** Close Settings to leave the app running. Windows Raw Input triggers one state check after a supported key is released, so the app does not poll in the background or log what you type.
 - **Coordinated with G-Helper.** When both apps show an indicator in succession, the newest one takes priority. G-Helper continues to show its own Fn Lock indicator.
 
