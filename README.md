@@ -2,6 +2,8 @@
 
 [简体中文](#简体中文) · [English](#english) · [最新版本 / Latest release](https://github.com/GamERs-007/LockKeyOSD/releases/latest)
 
+![LockKeyOSD 的 Num Lock On 和 Num Lock Off 提示 / Num Lock On and Off indicators](docs/images/num-lock-osd.png)
+
 ## 简体中文
 
 **给 G-Helper 用户补上 Num Lock 屏幕提示的 Windows 托盘工具。**
@@ -17,7 +19,11 @@
 - **托盘常驻。** 关闭设置窗口后，程序继续在托盘运行。Windows Raw Input 在按键松开后触发一次状态读取，空闲时无需轮询。程序不会记录输入的文字。
 - **与 G-Helper 提示协调。** 当两个程序先后发出提示时，较新的提示优先。Fn Lock 继续使用 G-Helper 自己的提示。
 
+<img src="docs/images/settings.png" width="360" alt="LockKeyOSD 设置界面预览 / Settings preview">
+
 ### 可选的 Fn+F12 联动
+
+如果你的笔记本无法通过 **Fn+Esc** 切换 Fn Lock，而你平时又很少用飞行模式快捷键，可以把原本的 **Fn+F12** 用作 Fn Lock 开关。这样想切换功能键模式时，直接按键就行，不用先打开 G-Helper 设置。
 
 在已验证的 **ASUS TUF Gaming A15 FA507UV** 上，Fn+F12 可以改为切换 G-Helper 的 Fn Lock，普通 F12 保留原有功能。3.0.3 支持在 G-Helper 隐藏运行时切换，包括重启后 Fn Lock 已经为 On 的情况。按键不会把 G-Helper 主窗口带到前台，已在该机型上实测全屏游戏切换。
 
@@ -51,11 +57,13 @@ The indicator matches the visual style of G-Helper's on-screen notifications wit
 ### Features
 
 - **Separate controls for each lock key.** Enable just Num Lock, or also show Caps Lock and Scroll Lock.
-- **Configurable on-screen display.** Choose from three sizes, five durations, and bottom-left, bottom-center, or bottom-right placement. Open Settings from the tray and use **Preview** to check the appearance and the current state of a key.
+- **Configurable on-screen display.** Choose from three sizes, five durations, and bottom-left, bottom-center, or bottom-right placement. Open Settings from the tray and use **Preview** to check the appearance and the current state of a key. [Settings preview](docs/images/settings.png)
 - **Runs in the system tray.** Close Settings to leave the app running. Windows Raw Input triggers one state check after a supported key is released, so the app does not poll in the background or log what you type.
 - **Coordinated with G-Helper.** When both apps show an indicator in succession, the newest one takes priority. G-Helper continues to show its own Fn Lock indicator.
 
 ### Optional Fn+F12 integration
+
+If **Fn+Esc** cannot toggle Fn Lock on your laptop and you rarely use the Airplane Mode shortcut, you can repurpose **Fn+F12** as a Fn Lock toggle. This lets you switch function-key modes directly from the keyboard with G-Helper in the background.
 
 On the tested **ASUS TUF Gaming A15 FA507UV**, Fn+F12 can toggle G-Helper's Fn Lock. Standard F12 retains its original behavior. Version 3.0.3 works while G-Helper is hidden, including after a restart with Fn Lock already On. The shortcut keeps the G-Helper settings window in the background, and switching was tested in a full-screen game on this model.
 
